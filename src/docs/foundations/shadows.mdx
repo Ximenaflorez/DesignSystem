@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ElevationSamples, ElevationTable } from '../FoundationSamples';
+
+<Meta title="Foundations/Sombras" />
+
+# Sombras
+
+Tres niveles de elevación, con sombra suave y difusa. En Dark la sombra casi no
+se ve sobre fondo oscuro, así que cada nivel también usa una superficie más
+clara. Los valores se leen en vivo de `src/foundations/`. Las reglas de uso
+están en el [Manual de marca](?path=/docs/guidelines-manual-de-marca--docs).
+
+## Semantic
+
+Es lo que consume un componente: la sombra y la superficie de su nivel.
+
+<ElevationSamples />
+
+## Primitivos
+
+Una sombra por nivel y por modo. El desplazamiento y el desenfoque salen de la
+[Escala](?path=/docs/foundations-escala--docs).
+
+<ElevationTable />

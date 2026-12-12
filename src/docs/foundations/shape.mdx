@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ShapePrimitives, ShapeSemantic } from '../FoundationSamples';
+
+<Meta title="Foundations/Forma" />
+
+# Forma
+
+Bordes, radios y anillo de foco. Los valores se leen en vivo de
+`src/foundations/`. Las reglas de uso están en el
+[Manual de marca](?path=/docs/guidelines-manual-de-marca--docs) y en
+[Accesibilidad](?path=/docs/guidelines-accesibilidad--docs).
+
+## Primitivos
+
+El único primitivo propio de la forma es `--radius-full`. No es una medida:
+redondea por completo cualquier altura. Los demás salen de la escala general,
+en [Escala](?path=/docs/foundations-escala--docs).
+
+<ShapePrimitives />
+
+## Semantic
+
+Es lo que consume un componente. El borde y el anillo de foco usan los pasos 1
+y 2 de la escala. Los radios de control y contenedor, pasos múltiplos de 4.
+
+<ShapeSemantic />

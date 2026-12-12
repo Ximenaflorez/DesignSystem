@@ -1,0 +1,26 @@
+/* Sin transition: el grosor cambia de inmediato (Manual de marca, Movimiento). */
+.link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-width);
+  text-underline-offset: var(--underline-offset);
+}
+
+.link:hover,
+.link:active {
+  text-decoration-thickness: var(--underline-width-hover);
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* La última palabra y el icono no se separan: el icono nunca queda solo en una línea. */
+.tail {
+  white-space: nowrap;
+}
+
+.icon {
+  margin-inline-start: var(--space-4);
+}

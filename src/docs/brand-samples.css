@@ -1,0 +1,148 @@
+.brand-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--space-16);
+  font-family: var(--font-reading);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  color: var(--color-text);
+}
+
+.brand-table th,
+.brand-table td {
+  padding: var(--space-12);
+  border-block-end: var(--border-width) solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.brand-table th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.brand-table code {
+  white-space: nowrap;
+}
+
+.brand-stage {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  border-radius: var(--space-8);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.brand-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--size-48);
+  min-block-size: var(--size-32);
+  padding-inline: var(--space-8);
+  border-radius: var(--space-4);
+  font-family: var(--font-reading);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.brand-chip--outlined {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-border);
+}
+
+.brand-chip--focus {
+  background: var(--color-surface-raised);
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.brand-label,
+.brand-step {
+  font-family: var(--font-reading);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.brand-step {
+  margin-block-start: var(--space-4);
+}
+
+.brand-shape-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-block: var(--space-16);
+}
+
+.brand-shape-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.brand-shape-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.brand-shape-stages .brand-stage {
+  padding: var(--space-16);
+}
+
+.brand-shape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-family: var(--font-reading);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.brand-shape--control {
+  min-inline-size: var(--size-96);
+  min-block-size: var(--size-40);
+  padding-inline: var(--space-16);
+}
+
+.brand-shape--container {
+  min-inline-size: var(--size-128);
+  min-block-size: var(--size-80);
+  padding: var(--space-16);
+}
+
+.brand-shape--pill {
+  min-block-size: var(--size-24);
+  padding-inline: var(--space-12);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.brand-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-block: var(--space-16);
+}
+
+.brand-type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  border-radius: var(--space-8);
+  background: var(--color-surface);
+  color: var(--color-text);
+}

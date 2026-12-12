@@ -1,0 +1,47 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-reading);
+}
+
+.label {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.optional {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.description {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  color: var(--color-text-muted);
+}
+
+.control {
+  margin-block-start: var(--space-4);
+}
+
+.description + .control {
+  margin-block-start: var(--space-8);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-block-start: var(--space-8);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  color: var(--color-danger-text);
+}
+
+.icon {
+  flex: none;
+  margin-block-start: var(--space-2);
+}

@@ -1,0 +1,104 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DecisionSection, InventorySummary, InventoryTable } from './InventorySamples';
+
+<Meta title="Inventario" />
+
+# Inventario de componentes
+
+Todos los componentes previstos, por categoría. La lista sale de la decisión
+0003, `docs/decisions/0003-organizacion-por-funcion.md`. Para agregar o mover
+un componente se edita esa tabla.
+
+Fases: 1 base, 2 layout y contenido simple, 3 compuestos con capas o foco
+gestionado, 4 piezas de página.
+
+<InventorySummary />
+
+## Por qué por función y no atomic design
+
+El texto de esta sección se lee de la decisión 0003.
+
+<DecisionSection heading="Decisión" />
+
+<DecisionSection heading="Por qué no atomic design" />
+
+## Cuándo un componente pasa de Pendiente a Construido
+
+Cada componente sigue el mismo camino: spec, vista previa aprobada, plan,
+tareas, implementación y revisión en Storybook. El estado de la tabla
+resume dónde está.
+
+<table className="brand-table sb-unstyled">
+  <thead>
+    <tr><th>Estado</th><th>Qué significa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pendiente</td><td>Todavía no existe su carpeta en <code>src/components/</code></td></tr>
+    <tr><td>En construcción</td><td>La carpeta existe, pero falta alguna de las comprobaciones automáticas; la tabla dice cuál</td></tr>
+    <tr><td>Construido</td><td>Pasa las cuatro comprobaciones automáticas</td></tr>
+  </tbody>
+</table>
+
+### Comprobaciones automáticas
+
+Esta página las hace sola, leyendo el repositorio cada vez que se abre:
+
+1. **Spec aprobada**: `specs/NNN-nombre/spec.md` dice `Status: Aprobada`.
+   Ningún componente se implementa sin spec aprobada (Principio VI), y la
+   spec solo se aprueba después de ver una vista previa.
+2. **Los cuatro archivos**: `Nombre.tsx`, `Nombre.module.css`,
+   `Nombre.stories.tsx` e `index.ts` en `src/components/Nombre/`
+   (Principio VII).
+3. **Export público**: `src/api.ts` exporta el componente, así que llega a
+   quien instala el paquete (Principio I).
+4. **Changelog**: `CHANGELOG.md` registra el componente con su versión
+   (Principio X).
+
+### Comprobaciones antes de cerrar el componente
+
+Estas no se pueden leer desde una página: se ejecutan antes de dar el
+componente por terminado, y si una falla el componente no se cierra.
+
+<table className="brand-table sb-unstyled">
+  <thead>
+    <tr><th>Comprobación</th><th>Cómo se hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Historias de cada variante y estado de la spec</td><td>Revisión contra la tabla de estados de la spec (Principio IX)</td></tr>
+    <tr><td>Pruebas de las historias</td><td>Cada historia con interacción comprueba el resultado: clics, teclado, nombres, medidas y contraste</td></tr>
+    <tr><td>Auditoría de accesibilidad en cero</td><td>axe corre en cada historia en modo error; una violación hace fallar la prueba</td></tr>
+    <tr><td>Contraste medido</td><td>Las historias de temas miden texto, iconos, bordes y foco en Light y Dark, B2B y B2C</td></tr>
+    <tr><td>Tipos y lint</td><td><code>tsc</code> en modo estricto y ESLint sin errores; los usos inválidos de la API (por ejemplo, un IconButton sin nombre) no compilan</td></tr>
+    <tr><td>Build de la librería</td><td><code>npm run build</code> genera el paquete y sus tipos con el componente exportado</td></tr>
+    <tr><td>Prueba manual de teclado</td><td><code>Tab</code>, <code>Enter</code>, <code>Space</code> y foco visible en Storybook, como pide la spec (Principio III)</td></tr>
+    <tr><td>Conformidad con las guías</td><td>La spec declara que cumple las cuatro guías de <code>docs/guidelines/</code></td></tr>
+  </tbody>
+</table>
+
+## Layout
+
+<InventoryTable category="Layout" />
+
+## Acciones
+
+<InventoryTable category="Acciones" />
+
+## Formularios
+
+<InventoryTable category="Formularios" />
+
+## Feedback
+
+<InventoryTable category="Feedback" />
+
+## Navegación
+
+<InventoryTable category="Navegación" />
+
+## Superposiciones
+
+<InventoryTable category="Superposiciones" />
+
+## Contenido
+
+<InventoryTable category="Contenido" />

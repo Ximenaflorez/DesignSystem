@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ScaleTable } from '../FoundationSamples';
+
+<Meta title="Foundations/Escala" />
+
+# Escala
+
+Una sola escala gobierna el espacio, el tamaño, los bordes y el ritmo
+vertical. Empieza en 1 y 2, para detalles finos, y sigue en múltiplos de 4. El
+1 y el 2 se guardan en px. El resto se guarda en `rem` con base
+`16px = 1rem`, y el px es el equivalente exacto, no un segundo valor para el
+componente.
+
+Los valores de esta página se leen en vivo de `src/foundations/primitives.css`.
+Un componente no usa `--scale-*`: usa `--space-*` para el espacio y `--size-*`
+para medir una pieza. Las reglas están en
+[Patrones y composición](?path=/docs/guidelines-patrones-y-composición--docs).
+
+<ScaleTable />

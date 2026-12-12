@@ -1,0 +1,19 @@
+/* Variantes, estados, foco e indicador de carga vienen de Button.module.css. */
+.iconButton {
+  padding-inline: 0;
+}
+
+.sm {
+  inline-size: var(--size-32);
+  block-size: var(--size-32);
+}
+
+.md {
+  inline-size: var(--size-40);
+  block-size: var(--size-40);
+}
+
+.lg {
+  inline-size: var(--size-48);
+  block-size: var(--size-48);
+}

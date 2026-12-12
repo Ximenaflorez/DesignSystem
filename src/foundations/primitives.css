@@ -1,0 +1,183 @@
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/fira-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/fira-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/fira-code-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/fira-code-latin-600-normal.woff2') format('woff2');
+}
+
+@layer foundations {
+  :root {
+    /* Marca B2B, modo Light. Escala teal, pasos 50 a 950. */
+    --color-teal-50: #f0fdfa;
+    --color-teal-100: #cbfbf1;
+    --color-teal-200: #96f7e4;
+    --color-teal-300: #46edd5;
+    --color-teal-400: #00d5be;
+    --color-teal-500: #00bba7;
+    --color-teal-600: #009689;
+    --color-teal-700: #00786f;
+    --color-teal-800: #005f5a;
+    --color-teal-900: #0b4f4a;
+    --color-teal-950: #022f2e;
+
+    /* Marca B2C, modo Light. Escala violet, pasos 50 a 950. */
+    --color-violet-50: #f5f3ff;
+    --color-violet-100: #ede9fe;
+    --color-violet-200: #ddd6ff;
+    --color-violet-300: #c4b4ff;
+    --color-violet-400: #a684ff;
+    --color-violet-500: #8e51ff;
+    --color-violet-600: #7f22fe;
+    --color-violet-700: #7008e7;
+    --color-violet-800: #5d0ec0;
+    --color-violet-900: #4d179a;
+    --color-violet-950: #2f0d68;
+
+    /* Estado de peligro. Escala red de Tailwind v4, pasos 50 a 950. */
+    --color-red-50: #fef2f2;
+    --color-red-100: #ffe2e2;
+    --color-red-200: #ffc9c9;
+    --color-red-300: #ffa2a2;
+    --color-red-400: #ff6467;
+    --color-red-500: #fb2c36;
+    --color-red-600: #e7000b;
+    --color-red-700: #c10007;
+    --color-red-800: #9f0712;
+    --color-red-900: #82181a;
+    --color-red-950: #460809;
+
+    /* Estado de advertencia. Escala amber de Tailwind v4, pasos 50 a 950. */
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c6;
+    --color-amber-200: #fee685;
+    --color-amber-300: #ffd230;
+    --color-amber-400: #ffb900;
+    --color-amber-500: #fe9a00;
+    --color-amber-600: #e17100;
+    --color-amber-700: #bb4d00;
+    --color-amber-800: #973c08;
+    --color-amber-900: #7b3306;
+    --color-amber-950: #461901;
+
+    /* Estado de éxito. Escala green de Tailwind v4, pasos 50 a 950. */
+    --color-green-50: #f0fdf4;
+    --color-green-100: #dcfce7;
+    --color-green-200: #b9f8cf;
+    --color-green-300: #7bf1a8;
+    --color-green-400: #05df72;
+    --color-green-500: #00c950;
+    --color-green-600: #00a63e;
+    --color-green-700: #008236;
+    --color-green-800: #016630;
+    --color-green-900: #0d542b;
+    --color-green-950: #032e15;
+
+    /*
+      Neutrales derivados para superficie y texto.
+      No son una tercera marca. Gris frío, de claro (50) a oscuro (950).
+    */
+    --color-neutral-50: #f4fbff;
+    --color-neutral-100: #eef5fc;
+    --color-neutral-200: #dfe6ed;
+    --color-neutral-300: #c8ced5;
+    --color-neutral-400: #a5acb2;
+    --color-neutral-500: #81878d;
+    --color-neutral-600: #5e646a;
+    --color-neutral-700: #43484e;
+    --color-neutral-800: #292e34;
+    --color-neutral-900: #161b20;
+    --color-neutral-950: #090e12;
+
+    /*
+      Escala general. 1 y 2 son las únicas excepciones a los múltiplos de 4 y
+      van en px: no engordan con la letra base ni bajan del mínimo de WCAG
+      2.4.13 para el anillo de foco. El resto es rem (16px = 1rem) y el
+      comentario es el px exacto.
+    */
+    --scale-1: 1px;
+    --scale-2: 2px;
+    --scale-4: 0.25rem; /* 4px */
+    --scale-8: 0.5rem; /* 8px */
+    --scale-12: 0.75rem; /* 12px */
+    --scale-16: 1rem; /* 16px */
+    --scale-20: 1.25rem; /* 20px */
+    --scale-24: 1.5rem; /* 24px */
+    --scale-32: 2rem; /* 32px */
+    --scale-40: 2.5rem; /* 40px */
+    --scale-48: 3rem; /* 48px */
+    --scale-64: 4rem; /* 64px */
+    --scale-80: 5rem; /* 80px */
+    --scale-96: 6rem; /* 96px */
+    --scale-128: 8rem; /* 128px */
+
+    /*
+      Sombras suaves y difusas, por nivel y por modo. Desplazamiento y
+      desenfoque salen de la escala. En Dark la sombra es negra y más opaca
+      porque sobre fondo oscuro una sombra neutral no se ve.
+    */
+    --shadow-raised-light: 0 var(--scale-2) var(--scale-8) rgb(9 14 18 / 0.06);
+    --shadow-floating-light: 0 var(--scale-8) var(--scale-24) rgb(9 14 18 / 0.1);
+    --shadow-modal-light: 0 var(--scale-16) var(--scale-48) rgb(9 14 18 / 0.14);
+    --shadow-raised-dark: 0 var(--scale-2) var(--scale-8) rgb(0 0 0 / 0.32);
+    --shadow-floating-dark: 0 var(--scale-8) var(--scale-24) rgb(0 0 0 / 0.44);
+    --shadow-modal-dark: 0 var(--scale-16) var(--scale-48) rgb(0 0 0 / 0.56);
+
+    /* Radio que redondea por completo cualquier altura. */
+    --radius-full: 9999px;
+
+    /* Opacidad de los velos de hover y presionado sobre cualquier superficie. */
+    --opacity-8: 8%;
+    --opacity-12: 12%;
+
+    /* Duración. Solo la usa el indicador de carga (Manual de marca, Movimiento). */
+    --duration-800: 800ms;
+
+    /* Tipografía. Latin 400 y 600, servidos desde src/foundations/fonts. */
+    --font-family-fira-sans: 'Fira Sans', system-ui, -apple-system, sans-serif;
+    --font-family-fira-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo,
+      monospace;
+    --font-weight-400: 400;
+    --font-weight-600: 600;
+
+    /* Tamaño e interlineado. El interlineado cae en la grilla de 4px. */
+    --font-size-12: 0.75rem; /* 12px */
+    --line-height-16: 1rem; /* 16px */
+    --font-size-14: 0.875rem; /* 14px */
+    --line-height-20: 1.25rem; /* 20px */
+    --font-size-16: 1rem; /* 16px */
+    --line-height-24: 1.5rem; /* 24px */
+    --font-size-20: 1.25rem; /* 20px */
+    --line-height-28: 1.75rem; /* 28px */
+    --font-size-24: 1.5rem; /* 24px */
+    --line-height-32: 2rem; /* 32px */
+    --font-size-32: 2rem; /* 32px */
+    --line-height-40: 2.5rem; /* 40px */
+    --font-size-40: 2.5rem; /* 40px */
+    --line-height-48: 3rem; /* 48px */
+  }
+}

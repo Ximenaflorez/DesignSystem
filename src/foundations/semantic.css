@@ -1,0 +1,230 @@
+@layer semantic {
+  :root {
+    --font-reading: var(--font-family-fira-sans);
+    --font-title: var(--font-family-fira-sans);
+    --font-code: var(--font-family-fira-code);
+    --font-weight-regular: var(--font-weight-400);
+    --font-weight-semibold: var(--font-weight-600);
+
+    --font-size-caption: var(--font-size-12);
+    --line-height-caption: var(--line-height-16);
+    --font-size-body-sm: var(--font-size-14);
+    --line-height-body-sm: var(--line-height-20);
+    --font-size-body: var(--font-size-16);
+    --line-height-body: var(--line-height-24);
+    --font-size-heading-sm: var(--font-size-20);
+    --line-height-heading-sm: var(--line-height-28);
+    --font-size-heading-md: var(--font-size-24);
+    --line-height-heading-md: var(--line-height-32);
+    --font-size-heading-lg: var(--font-size-32);
+    --line-height-heading-lg: var(--line-height-40);
+    --font-size-display: var(--font-size-40);
+    --line-height-display: var(--line-height-48);
+
+    --space-1: var(--scale-1);
+    --space-2: var(--scale-2);
+    --space-4: var(--scale-4);
+    --space-8: var(--scale-8);
+    --space-12: var(--scale-12);
+    --space-16: var(--scale-16);
+    --space-20: var(--scale-20);
+    --space-24: var(--scale-24);
+    --space-32: var(--scale-32);
+    --space-40: var(--scale-40);
+    --space-48: var(--scale-48);
+    --space-64: var(--scale-64);
+    --space-80: var(--scale-80);
+    --space-96: var(--scale-96);
+    --space-128: var(--scale-128);
+
+    --size-1: var(--scale-1);
+    --size-2: var(--scale-2);
+    --size-4: var(--scale-4);
+    --size-8: var(--scale-8);
+    --size-12: var(--scale-12);
+    --size-16: var(--scale-16);
+    --size-20: var(--scale-20);
+    --size-24: var(--scale-24);
+    --size-32: var(--scale-32);
+    --size-40: var(--scale-40);
+    --size-48: var(--scale-48);
+    --size-64: var(--scale-64);
+    --size-80: var(--scale-80);
+    --size-96: var(--scale-96);
+    --size-128: var(--scale-128);
+
+    --icon-size-sm: var(--scale-16);
+    --icon-size-md: var(--scale-20);
+    --icon-size-lg: var(--scale-24);
+
+    --radius-control: var(--scale-8);
+    --radius-container: var(--scale-16);
+    --radius-pill: var(--radius-full);
+    --border-width: var(--scale-1);
+
+    --focus-ring-width: var(--scale-2);
+    --focus-ring-offset: var(--scale-2);
+
+    --underline-width: var(--scale-1);
+    --underline-width-hover: var(--scale-2);
+    --underline-offset: var(--scale-2);
+
+    --duration-spin: var(--duration-800);
+
+    /* Light. Superficie y texto no dependen de la línea de producto. */
+    --color-surface: var(--color-neutral-100);
+    --color-surface-raised: var(--color-neutral-50);
+    --color-surface-muted: var(--color-neutral-200);
+    --color-text: var(--color-neutral-950);
+    --color-text-muted: var(--color-neutral-600);
+    --color-border: var(--color-neutral-300);
+    --color-border-control: var(--color-neutral-600);
+    --color-border-control-hover: var(--color-neutral-800);
+
+    /*
+      Velos de hover y presionado de los controles sin relleno. Se repiten en
+      Dark: un var() se resuelve donde se declara y se hereda ya calculado.
+    */
+    --color-action-subtle-hover: color-mix(in srgb, var(--color-text) var(--opacity-8), transparent);
+    --color-action-subtle-active: color-mix(in srgb, var(--color-text) var(--opacity-12), transparent);
+
+    --color-surface-floating: var(--color-neutral-50);
+    --color-surface-modal: var(--color-neutral-50);
+    --shadow-raised: var(--shadow-raised-light);
+    --shadow-floating: var(--shadow-floating-light);
+    --shadow-modal: var(--shadow-modal-light);
+
+    /* Peligro y éxito no dependen de la línea de producto. */
+    --color-danger: var(--color-red-600);
+    --color-danger-hover: var(--color-red-700);
+    --color-danger-active: var(--color-red-800);
+    --color-text-on-danger: var(--color-neutral-50);
+    --color-text-on-danger-hover: var(--color-neutral-50);
+    --color-text-on-danger-active: var(--color-neutral-50);
+    --color-danger-text: var(--color-red-700);
+    --color-danger-surface: var(--color-red-50);
+    --color-focus-ring-danger: var(--color-danger);
+
+    /* Amber es claro: el relleno Light va un paso por debajo del resto. */
+    --color-warning: var(--color-amber-400);
+    --color-warning-hover: var(--color-amber-500);
+    --color-warning-active: var(--color-amber-600);
+    --color-text-on-warning: var(--color-neutral-950);
+    --color-text-on-warning-hover: var(--color-neutral-950);
+    --color-text-on-warning-active: var(--color-neutral-950);
+    --color-warning-text: var(--color-amber-800);
+    --color-warning-surface: var(--color-amber-50);
+
+    --color-success: var(--color-green-600);
+    --color-success-hover: var(--color-green-700);
+    --color-success-active: var(--color-green-800);
+    --color-text-on-success: var(--color-neutral-950);
+    --color-text-on-success-hover: var(--color-neutral-50);
+    --color-text-on-success-active: var(--color-neutral-50);
+    --color-success-text: var(--color-green-800);
+    --color-success-surface: var(--color-green-50);
+  }
+
+  /* Light B2B. Es el producto por defecto en :root. */
+  :root,
+  [data-product='b2b'] {
+    --color-action-primary: var(--color-teal-600);
+    --color-action-primary-hover: var(--color-teal-700);
+    --color-action-primary-active: var(--color-teal-800);
+    --color-text-on-action: var(--color-neutral-950);
+    --color-text-on-action-hover: var(--color-neutral-50);
+    --color-text-on-action-active: var(--color-neutral-50);
+    --color-link: var(--color-teal-800);
+    --color-action-tertiary-text: var(--color-teal-800);
+    --color-focus-ring: var(--color-teal-700);
+  }
+
+  /* Light B2C. */
+  [data-product='b2c'] {
+    --color-action-primary: var(--color-violet-600);
+    --color-action-primary-hover: var(--color-violet-700);
+    --color-action-primary-active: var(--color-violet-800);
+    --color-text-on-action: var(--color-neutral-50);
+    --color-text-on-action-hover: var(--color-neutral-50);
+    --color-text-on-action-active: var(--color-neutral-50);
+    --color-link: var(--color-violet-600);
+    /* Violet 600 no pasa 4.5:1 sobre los velos de hover y presionado. */
+    --color-action-tertiary-text: var(--color-violet-800);
+    --color-focus-ring: var(--color-violet-600);
+  }
+
+  /* Dark. Superficies 950, 900 y 800. B2B también si el producto va anidado. */
+  [data-theme='dark'],
+  [data-theme='dark'][data-product='b2b'],
+  [data-theme='dark'] [data-product='b2b'] {
+    --color-surface: var(--color-neutral-950);
+    --color-surface-raised: var(--color-neutral-900);
+    --color-surface-muted: var(--color-neutral-800);
+    --color-text: var(--color-neutral-50);
+    --color-text-muted: var(--color-neutral-400);
+    --color-border: var(--color-neutral-700);
+    --color-border-control: var(--color-neutral-500);
+    --color-border-control-hover: var(--color-neutral-300);
+    --color-action-subtle-hover: color-mix(in srgb, var(--color-text) var(--opacity-8), transparent);
+    --color-action-subtle-active: color-mix(in srgb, var(--color-text) var(--opacity-12), transparent);
+
+    /* Neutral 700 no pasa 4.5:1 con el texto secundario: flotante y modal comparten 800. */
+    --color-surface-floating: var(--color-neutral-800);
+    --color-surface-modal: var(--color-neutral-800);
+    --shadow-raised: var(--shadow-raised-dark);
+    --shadow-floating: var(--shadow-floating-dark);
+    --shadow-modal: var(--shadow-modal-dark);
+
+    --color-danger: var(--color-red-400);
+    --color-danger-hover: var(--color-red-300);
+    --color-danger-active: var(--color-red-200);
+    --color-text-on-danger: var(--color-neutral-950);
+    --color-text-on-danger-hover: var(--color-neutral-950);
+    --color-text-on-danger-active: var(--color-neutral-950);
+    --color-danger-text: var(--color-red-400);
+    --color-danger-surface: var(--color-red-950);
+    --color-focus-ring-danger: var(--color-danger);
+
+    --color-warning: var(--color-amber-400);
+    --color-warning-hover: var(--color-amber-300);
+    --color-warning-active: var(--color-amber-200);
+    --color-text-on-warning: var(--color-neutral-950);
+    --color-text-on-warning-hover: var(--color-neutral-950);
+    --color-text-on-warning-active: var(--color-neutral-950);
+    --color-warning-text: var(--color-amber-400);
+    --color-warning-surface: var(--color-amber-950);
+
+    --color-success: var(--color-green-400);
+    --color-success-hover: var(--color-green-300);
+    --color-success-active: var(--color-green-200);
+    --color-text-on-success: var(--color-neutral-950);
+    --color-text-on-success-hover: var(--color-neutral-950);
+    --color-text-on-success-active: var(--color-neutral-950);
+    --color-success-text: var(--color-green-400);
+    --color-success-surface: var(--color-green-950);
+
+    --color-action-primary: var(--color-teal-400);
+    --color-action-primary-hover: var(--color-teal-300);
+    --color-action-primary-active: var(--color-teal-200);
+    --color-text-on-action: var(--color-neutral-950);
+    --color-text-on-action-hover: var(--color-neutral-950);
+    --color-text-on-action-active: var(--color-neutral-950);
+    --color-link: var(--color-teal-400);
+    --color-action-tertiary-text: var(--color-teal-400);
+    --color-focus-ring: var(--color-teal-400);
+  }
+
+  [data-theme='dark'][data-product='b2c'],
+  [data-theme='dark'] [data-product='b2c'] {
+    --color-action-primary: var(--color-violet-400);
+    --color-action-primary-hover: var(--color-violet-300);
+    --color-action-primary-active: var(--color-violet-200);
+    --color-text-on-action: var(--color-neutral-950);
+    --color-text-on-action-hover: var(--color-neutral-950);
+    --color-text-on-action-active: var(--color-neutral-950);
+    --color-link: var(--color-violet-400);
+    /* Violet 400 no pasa 4.5:1 sobre los velos de hover y presionado. */
+    --color-action-tertiary-text: var(--color-violet-300);
+    --color-focus-ring: var(--color-violet-400);
+  }
+}

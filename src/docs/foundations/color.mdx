@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorScales } from '../FoundationSamples';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Las seis escalas primitivas, pasos 50 a 950. El hex se lee en vivo de
+`src/foundations/primitives.css`, el único archivo donde vive.
+
+Un componente no usa `--color-teal-600` ni ningún otro primitivo: usa el rol
+Semantic (`--color-action-primary`, `--color-danger`…). Qué paso usa cada rol
+en Light y en Dark está en el
+[Manual de marca](?path=/docs/guidelines-manual-de-marca--docs).
+
+<ColorScales />

@@ -1,0 +1,24 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.sm {
+  inline-size: var(--icon-size-sm);
+  block-size: var(--icon-size-sm);
+}
+
+.md {
+  inline-size: var(--icon-size-md);
+  block-size: var(--icon-size-md);
+}
+
+.lg {
+  inline-size: var(--icon-size-lg);
+  block-size: var(--icon-size-lg);
+}
+
+.directional:dir(rtl) {
+  transform: scaleX(-1);
+}

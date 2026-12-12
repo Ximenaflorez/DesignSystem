@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconSizes } from '../FoundationSamples';
+
+<Meta title="Foundations/Iconos" />
+
+# Iconos
+
+El sistema usa [Lucide](https://lucide.dev), solo en estilo de línea. Los
+iconos se copian como SVG al repo en un catálogo cerrado que crece por pedido,
+y toman el color del texto que los rodea. Las reglas de uso están en el
+[Manual de marca](?path=/docs/guidelines-manual-de-marca--docs). El catálogo
+completo y el componente están en
+[Contenido / Icon](?path=/docs/contenido-icon--docs).
+
+`loader-circle` es el único icono que se anima: es el indicador de carga de
+[Acciones / Button](?path=/docs/acciones-button--docs) y gira con
+`--duration-spin`.
+
+## Tamaños
+
+Tres tamaños de la escala, cada uno pensado para un tamaño de texto. El
+recuadro punteado es el área que ocupa el icono. Los valores se leen en vivo de
+`src/foundations/`.
+
+<IconSizes />
