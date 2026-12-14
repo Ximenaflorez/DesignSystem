@@ -329,8 +329,9 @@ Button no trae cadenas. Ejemplos para las historias, en los dos idiomas:
 6. **Tamaño del objetivo**: altura mínima `--size-32` en `sm`, por encima de
    24 por 24.
 7. **Auditoría y prueba manual**: la auditoría cubre nombre, rol y contraste
-   de cada historia. La prueba manual de teclado comprueba `Tab`, `Enter`,
-   `Space` y que el foco se conserva al pasar a `loading`.
+   de cada historia. Queda pendiente hasta una corrida real; no se documenta
+   cero violaciones sin esa corrida. La prueba manual de teclado comprueba
+   `Tab`, `Enter`, `Space` y que el foco se conserva al pasar a `loading`.
 
 ## Conformidad con las guías
 
@@ -357,8 +358,8 @@ Button no trae cadenas. Ejemplos para las historias, en los dos idiomas:
 - **SC-002**: Una activación produce exactamente una ejecución de la acción
   con clic, `Enter` y `Space`; cero ejecuciones en deshabilitado y en carga.
 - **SC-003**: El ancho del botón no cambia al pasar a carga.
-- **SC-004**: El 100% de las historias de Button pasa la auditoría de
-  accesibilidad sin violaciones.
+- **SC-004**: La auditoría de Storybook de Button queda pendiente hasta una
+  corrida real; entonces, cero violaciones.
 - **SC-005**: Ninguna pantalla posterior necesita estilos propios para un
   botón: las variantes y tamaños cubren los casos de las fases 1 y 2 del
   inventario.

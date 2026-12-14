@@ -3,6 +3,69 @@
 El paquete sigue SemVer. Mientras la versión sea `0.y.z`, un breaking change
 sube el minor y se anota aquí.
 
+## 0.9.2 - 2026-12-14
+
+### Cambiado
+
+- `Select`: cada opción es `role="option"` sin semántica de botón
+  (`div` + teclado APG). Cumple la regla de no cambiar un elemento nativo.
+- Specs 001–008: la auditoría de Storybook queda pendiente hasta una corrida
+  real; ya no se documenta «cero violaciones» sin esa corrida.
+
+## 0.9.1 - 2026-12-14
+
+### Cambiado
+
+- Guía de accesibilidad: sección «HTML nativo y ARIA» (qué es nativo, cuándo
+  entra ARIA, cinco reglas), patrón APG en widgets compuestos y auditoría
+  solo si la corrida existe. Diagrama en Docs.
+
+## 0.9.0 - 2026-12-14
+
+### Añadido
+
+- `VisuallyHidden`: texto en la página para el lector de pantalla, sin
+  pintarlo ni ocupar espacio.
+- `Alert`: aviso dentro de la vista, con icono, título, detalle junto y
+  línea. Peligro, advertencia, éxito y neutro. No hay color de información.
+- `Badge`: píldora de 24 px. El conteo es un círculo del mismo alto y usa
+  el color de acción.
+
+## 0.8.0 - 2026-12-14
+
+### Añadido
+
+- `Checkbox`: sí o no al lado de la etiqueta, con estado mixto. El cuadro
+  mide 20 px y el clic cubre 32 px.
+- `Switch`: activa o desactiva al instante. La pista queda a la mitad del
+  título y la ayuda, y la perilla cabe centrada dentro.
+- `RadioGroup`: una opción de una lista corta. La etiqueta del grupo va
+  arriba y el punto elegido mide 12 px, centrado en el círculo.
+
+## 0.7.0 - 2026-12-13
+
+### Añadido
+
+- `Select`: lista propia que sale del campo, del mismo ancho, sin anillo
+  exterior al abrir. La flecha gira al abrir y al cerrar. La opción elegida
+  usa el color de acción de marca.
+
+## 0.6.0 - 2026-12-13
+
+### Añadido
+
+- `Field` y `TextField`: `slotStart` y `slotEnd` opcionales. Si no se pasan,
+  el control no muestra icono y el padding sigue simétrico.
+
+## 0.5.1 - 2026-12-13
+
+### Cambiado
+
+- `Field` comparte con `TextField` la superficie del control (borde, radio,
+  tamaños, hover, foco y error). `size` aplica a input, select y textarea.
+- En un `select` dentro de `Field`, la opción elegida y el `accent-color`
+  usan `--color-action-primary` y `--color-text-on-action`.
+
 ## 0.5.0 - 2026-12-11
 
 ### Añadido

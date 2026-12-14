@@ -202,8 +202,9 @@ Link no trae cadenas. El texto nombra el destino; nunca "haz clic aquí"
    con `--color-focus-ring`.
 6. **Pestaña nueva** (WCAG 3.2.5): avisada con icono y con `newTabLabel`.
 7. **Auditoría y prueba manual**: la auditoría cubre nombre, rol y contraste.
-   La prueba manual comprueba `Tab`, `Enter`, el anillo y el aviso de
-   pestaña nueva con lector de pantalla.
+   Queda pendiente hasta una corrida real; no se documenta cero violaciones
+   sin esa corrida. La prueba manual comprueba `Tab`, `Enter`, el anillo y el
+   aviso de pestaña nueva con lector de pantalla.
 
 ## Conformidad con las guías
 
@@ -229,8 +230,8 @@ Link no trae cadenas. El texto nombra el destino; nunca "haz clic aquí"
   diferencia en posición y tamaño).
 - **SC-004**: El 100% de los enlaces externos abre una pestaña nueva y
   anuncia el aviso.
-- **SC-005**: El 100% de las historias pasa la auditoría de accesibilidad sin
-  violaciones.
+- **SC-005**: La auditoría de Storybook queda pendiente hasta una corrida
+  real; entonces, cero violaciones.
 
 ## Assumptions
 

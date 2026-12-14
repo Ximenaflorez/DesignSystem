@@ -1,0 +1,172 @@
+/* Superficie compartida de controles de formulario (input, select, textarea). */
+.surface {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--size-40);
+  padding-inline: var(--space-12);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+  text-align: start;
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  accent-color: var(--color-action-primary);
+}
+
+.surface::placeholder {
+  color: var(--color-text-muted);
+}
+
+.surface:hover:not(:disabled) {
+  border-color: var(--color-border-control-hover);
+}
+
+.surface:focus {
+  outline: none;
+}
+
+.surface:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.surface[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.surface:disabled {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.sm {
+  min-block-size: var(--size-32);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.lg {
+  min-block-size: var(--size-48);
+  padding-inline: var(--space-16);
+}
+
+/* Select nativo: opción elegida y lista con color de acción de marca. */
+.surface:is(select) {
+  cursor: pointer;
+}
+
+.surface:is(select) option {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.surface:is(select) option:checked {
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+
+.surface:is(select) option:disabled {
+  color: var(--color-text-muted);
+}
+
+/* Superficie cuando el control lleva icono al inicio o al fin. */
+.shell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  inline-size: 100%;
+  min-block-size: var(--size-40);
+  padding-inline: var(--space-12);
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  accent-color: var(--color-action-primary);
+}
+
+.shell:hover:not(:has(:disabled)):not(:has([aria-invalid='true'])) {
+  border-color: var(--color-border-control-hover);
+}
+
+.shell:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.shell:has([aria-invalid='true']) {
+  border-color: var(--color-danger);
+}
+
+.shell:has(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.shell.sm {
+  min-block-size: var(--size-32);
+}
+
+.shell.lg {
+  min-block-size: var(--size-48);
+  padding-inline: var(--space-16);
+}
+
+.plain {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  outline: none;
+}
+
+.plain::placeholder {
+  color: var(--color-text-muted);
+}
+
+.plain:focus,
+.plain:focus-visible {
+  outline: none;
+}
+
+.plain:disabled {
+  cursor: not-allowed;
+}
+
+.plain:is(select) {
+  cursor: pointer;
+}
+
+.shell select option {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.shell select option:checked {
+  background-color: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+
+.shell select option:disabled {
+  color: var(--color-text-muted);
+}
+
+.slot {
+  flex: none;
+  color: var(--color-text-muted);
+}

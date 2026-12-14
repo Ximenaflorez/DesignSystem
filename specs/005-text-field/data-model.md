@@ -12,6 +12,7 @@ Contrato explícito (componente compuesto). No extiende un único elemento.
 | `optional` | `boolean` | `false` | Marca de opcional; el control no es obligatorio |
 | `optionalLabel` | `string` | — | Obligatorio si `optional` |
 | `disabled` | `boolean` | `false` | Pasa al control; oculta el error |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Altura de la superficie en input, select y textarea |
 | `children` | `ReactElement` | — | Un solo control |
 | `className` | `string` | — | Clase del contenedor Stack |
 

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { Button } from '../Button';
+import { iconNames } from '../Icon';
 import { TextField, type TextFieldSize } from './TextField';
 
 const meta = preview.meta({
@@ -12,6 +13,10 @@ const meta = preview.meta({
     label: 'Correo',
     description: 'Te enviaremos la factura a esta dirección.',
     type: 'email',
+  },
+  argTypes: {
+    slotStart: { control: 'select', options: [undefined, ...iconNames] },
+    slotEnd: { control: 'select', options: [undefined, ...iconNames] },
   },
 });
 
@@ -98,6 +103,50 @@ export const Default = meta.story({
     await ue.tab();
     await ue.tab({ shift: true });
     await expect(field).toHaveFocus();
+  },
+});
+
+export const WithIcons = meta.story({
+  name: 'With icons',
+  args: {
+    label: 'Buscar factura',
+    description: 'Número, cliente o referencia.',
+    type: 'text',
+    placeholder: 'Número o cliente',
+    slotStart: 'search',
+    slotEnd: 'x',
+  },
+  play: async ({ canvas, userEvent: ue }) => {
+    const field = canvas.getByRole('textbox', { name: 'Buscar factura' });
+    const shell = field.parentElement;
+    await expect(shell?.querySelectorAll('svg')).toHaveLength(2);
+    await expect(getComputedStyle(field).borderBlockStartWidth).toBe('0px');
+    await expect(parseFloat(getComputedStyle(shell!).paddingInlineStart)).toBe(
+      tokenPx('--space-12'),
+    );
+    await expect(parseFloat(getComputedStyle(shell!).paddingInlineEnd)).toBe(tokenPx('--space-12'));
+    await ue.click(canvas.getByText('Buscar factura'));
+    await expect(field).toHaveFocus();
+  },
+});
+
+export const IconsError = meta.story({
+  name: 'Icons and error',
+  args: {
+    label: 'Correo',
+    type: 'email',
+    slotStart: 'mail',
+    error: 'Escribe un correo con @, por ejemplo ana@correo.com.',
+    defaultValue: 'ana.correo.com',
+  },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Correo' });
+    const shell = field.parentElement!;
+    await expect(shell.querySelectorAll('svg')).toHaveLength(1);
+    await expect(parseColor(getComputedStyle(shell).borderBlockStartColor)).toEqual(
+      tokenColor(document.documentElement, '--color-danger'),
+    );
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
   },
 });
 

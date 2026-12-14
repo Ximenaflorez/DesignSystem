@@ -5,8 +5,11 @@ import {
   useId,
   type ReactElement,
 } from 'react';
-import { Icon } from '../Icon';
+import { Icon, type IconName } from '../Icon';
+import controlStyles from './control.module.css';
 import styles from './Field.module.css';
+
+export type FieldSize = 'sm' | 'md' | 'lg';
 
 type OptionalProps =
   | {
@@ -22,6 +25,7 @@ type OptionalProps =
 
 type ControlProps = {
   id?: string;
+  type?: string;
   disabled?: boolean;
   required?: boolean;
   className?: string;
@@ -29,6 +33,28 @@ type ControlProps = {
   'aria-required'?: boolean | 'true' | 'false';
   'aria-describedby'?: string;
 };
+
+const NON_CHROME_INPUT_TYPES = new Set([
+  'checkbox',
+  'radio',
+  'range',
+  'file',
+  'hidden',
+  'button',
+  'submit',
+  'reset',
+  'image',
+  'color',
+]);
+
+/** Controles nativos que comparten la superficie visual de TextField. */
+function needsControlChrome(type: unknown, props: ControlProps): boolean {
+  if (type === 'select' || type === 'textarea') return true;
+  if (type === 'input') {
+    return !NON_CHROME_INPUT_TYPES.has(props.type ?? 'text');
+  }
+  return false;
+}
 
 export type FieldProps = OptionalProps & {
   /** Etiqueta visible y nombre accesible del control. */
@@ -39,6 +65,12 @@ export type FieldProps = OptionalProps & {
   error?: string;
   /** Pasa el estado al control y oculta el error. */
   disabled?: boolean;
+  /** Altura del control cuando usa la superficie compartida (input, select, textarea). */
+  size?: FieldSize;
+  /** Icono decorativo al inicio del control. Si no se pasa, no se muestra. */
+  slotStart?: IconName;
+  /** Icono decorativo al fin del control. Si no se pasa, no se muestra. */
+  slotEnd?: IconName;
   /** Un solo control: input, select u otro. */
   children: ReactElement<ControlProps>;
   className?: string;
@@ -55,6 +87,9 @@ export function Field({
   optional = false,
   optionalLabel,
   disabled = false,
+  size = 'md',
+  slotStart,
+  slotEnd,
   children,
   className,
 }: FieldProps) {
@@ -70,6 +105,10 @@ export function Field({
     throw new Error('Field espera un único control como children');
   }
 
+  const chrome = needsControlChrome(child.type, child.props);
+  const withSlots = chrome && Boolean(slotStart || slotEnd);
+  const iconSize = size === 'sm' ? 'sm' : 'md';
+
   const control = cloneElement(child, {
     id: controlId,
     disabled: disabled || undefined,
@@ -77,8 +116,34 @@ export function Field({
     'aria-required': optional ? undefined : true,
     'aria-invalid': showError || undefined,
     'aria-describedby': describedBy,
-    className: [styles.control, child.props.className].filter(Boolean).join(' '),
+    className: [
+      !withSlots && styles.control,
+      chrome && !withSlots && controlStyles.surface,
+      chrome && !withSlots && size !== 'md' && controlStyles[size],
+      withSlots && controlStyles.plain,
+      child.props.className,
+    ]
+      .filter(Boolean)
+      .join(' '),
   });
+
+  const controlRow = withSlots ? (
+    <div
+      className={[
+        styles.control,
+        controlStyles.shell,
+        size !== 'md' && controlStyles[size],
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      {slotStart ? <Icon name={slotStart} size={iconSize} className={controlStyles.slot} /> : null}
+      {control}
+      {slotEnd ? <Icon name={slotEnd} size={iconSize} className={controlStyles.slot} /> : null}
+    </div>
+  ) : (
+    control
+  );
 
   return (
     <div className={[styles.field, className].filter(Boolean).join(' ')}>
@@ -96,7 +161,7 @@ export function Field({
           {description}
         </span>
       ) : null}
-      {control}
+      {controlRow}
       {showError ? (
         <span className={styles.error} id={errorId}>
           <Icon name="circle-alert" size="sm" className={styles.icon} />

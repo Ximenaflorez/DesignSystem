@@ -31,8 +31,15 @@ TextField (obligatorio, con ayuda y error):
 Las clases y los ids generados no son contrato. El orden etiqueta → ayuda →
 campo → error sí lo es.
 
+## Slots
+
+`slotStart` y `slotEnd` son opcionales (`IconName`). Sin ellos, el control no
+lleva icono. Con alguno, la superficie pasa a un contenedor y el control
+queda sin borde propio. Son decorativos (`aria-hidden`).
+
 ## Cambios
 
-- Añadir slots dentro del campo (icono, botón): minor.
+- Añadir slots dentro del campo (icono, botón): minor. Hecho en `0.6.0`
+  (`slotStart` / `slotEnd`). Un botón dentro del campo sigue pendiente.
 - Quitar `optional` / `optionalLabel` o cambiar el gap: breaking en `0.x`
   (sube el minor y va al changelog).

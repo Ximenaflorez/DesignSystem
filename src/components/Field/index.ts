@@ -1,1 +1,1 @@
-export { Field, type FieldProps } from './Field';
+export { Field, type FieldProps, type FieldSize } from './Field';

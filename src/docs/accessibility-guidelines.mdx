@@ -1,6 +1,15 @@
 import { Meta, Markdown } from '@storybook/addon-docs/blocks';
 import content from '../../docs/guidelines/accessibility-guidelines.md?raw';
+import ariaDiagram from '../../docs/guidelines/images/aria-nativo-vs-rol.jpg';
+
+export const marker =
+  '![Nativo primero: casilla nativa a la izquierda; interruptor con rol a la derecha solo cuando no hay elemento nativo](./images/aria-nativo-vs-rol.jpg)';
+
+export const withAsset = content.replace(
+  marker,
+  `![Nativo primero: casilla nativa a la izquierda; interruptor con rol a la derecha solo cuando no hay elemento nativo](${ariaDiagram})`,
+);
 
 <Meta title="Guidelines/Accesibilidad" />
 
-<Markdown>{content}</Markdown>
+<Markdown>{withAsset}</Markdown>

@@ -196,6 +196,7 @@ elemento.
 | `optional` | booleano | `false` | Añade la marca de opcional y deja el control no obligatorio |
 | `optionalLabel` | texto | — (obligatoria si `optional`) | Texto de la marca, por ejemplo "(opcional)" |
 | `disabled` | booleano | `false` | Pasa el estado al control y oculta el error |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Altura de la superficie compartida en input, select y textarea |
 | `children` | un control | — (obligatorio) | El control que se etiqueta |
 
 Field le da al control su id, la conexión con la etiqueta, la ayuda y el
@@ -243,7 +244,7 @@ Field es un **Stack**:
 | Marca de opcional | `--font-size-body-sm`, `--font-weight-regular`, `--color-text-muted` |
 | Ayuda | `--font-size-body-sm`, `--color-text-muted` |
 | Error | `--font-size-body-sm`, `--color-danger-text`, icono `--icon-size-sm` |
-| Campo | fondo `--color-surface-raised`, borde `--border-width` de `--color-border-control`, radio `--radius-control`, texto `--color-text` |
+| Campo | fondo `--color-surface-raised`, borde `--border-width` de `--color-border-control`, radio `--radius-control`, texto `--color-text`. En un `select`, la opción elegida usa `--color-action-primary` y `--color-text-on-action`; el acento del control es `--color-action-primary` |
 | Placeholder | `--color-text-muted` |
 
 ### Tokens nuevos
@@ -344,8 +345,10 @@ Field y TextField no traen cadenas. Ejemplos para las historias:
 8. **Tamaño del objetivo**: altura mínima `--size-32` en `sm`, por encima de
    24 px; la etiqueta también enfoca el campo.
 9. **Auditoría y prueba manual**: la auditoría cubre nombre, descripción,
-   estados y contraste. La prueba manual comprueba `Tab`, el clic en la
-   etiqueta, y que el lector anuncia nombre, ayuda, error, obligatorio y
+   estados y contraste. Queda pendiente hasta una corrida real; no se
+   documenta cero violaciones sin esa corrida. La prueba manual comprueba
+   `Tab`, el clic en la etiqueta, y que el lector anuncia nombre, ayuda,
+   error, obligatorio y
    opcional.
 
 ## Conformidad con las guías
@@ -373,8 +376,8 @@ Field y TextField no traen cadenas. Ejemplos para las historias:
 - **SC-003**: Etiqueta, ayuda, error, borde y foco cumplen su contraste en
   los cuatro escenarios de tema y producto.
 - **SC-004**: El borde mide lo mismo en reposo, hover, foco y error.
-- **SC-005**: El 100% de las historias pasa la auditoría de accesibilidad sin
-  violaciones.
+- **SC-005**: La auditoría de Storybook queda pendiente hasta una corrida
+  real; entonces, cero violaciones.
 
 ## Assumptions
 
@@ -386,6 +389,9 @@ Field y TextField no traen cadenas. Ejemplos para las historias:
 - TextField no tiene iconos ni slots dentro del campo en esta versión. Un
   icono de búsqueda o un botón de mostrar contraseña llegan con SearchField y
   PasswordField.
+- Enmienda 2026-12-13: `slotStart` y `slotEnd` opcionales quedaron en Field y
+  TextField. La lista de opciones es Select (spec 006), no un select del
+  navegador dentro de Field.
 - Contador de caracteres y texto de varias líneas (TextArea) quedan fuera.
 - El Inventario detecta las specs por nombre de carpeta; como esta spec
   cubre dos componentes, el plan resuelve cómo los reconoce a los dos.

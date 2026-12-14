@@ -227,7 +227,9 @@ Solo `size`: `sm`, `md`, `lg`. No hay variantes de color ni de estilo.
    pulsación de un botón con icono la define el botón.
 7. **Auditoría y prueba manual**: la auditoría de Storybook revisa que el
    icono decorativo no se exponga y que el icono con texto alternativo tenga
-   nombre. No hay prueba manual de teclado porque no es interactivo.
+   nombre. Queda pendiente hasta una corrida real; no se documenta cero
+   violaciones sin esa corrida. No hay prueba manual de teclado porque no es
+   interactivo.
 
 ### Key Entities
 
@@ -261,8 +263,8 @@ pasan en el mismo estado.
 
 - **SC-001**: Los tres tamaños miden exactamente sus tokens en los dos modos,
   Light y Dark, y en las dos líneas de producto.
-- **SC-002**: El 100% de las historias de Icon pasa la auditoría de
-  accesibilidad con cero violaciones.
+- **SC-002**: La auditoría de Storybook de Icon queda pendiente hasta una
+  corrida real; entonces, cero violaciones.
 - **SC-003**: Un icono decorativo no aparece en el árbol de accesibilidad y un
   icono con texto alternativo aparece con ese nombre exacto.
 - **SC-004**: Cambiar el color del texto del contenedor cambia el color del

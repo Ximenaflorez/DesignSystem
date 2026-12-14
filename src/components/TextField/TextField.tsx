@@ -1,8 +1,8 @@
 import type { ComponentPropsWithRef } from 'react';
-import { Field } from '../Field';
-import styles from './TextField.module.css';
+import { Field, type FieldSize } from '../Field';
+import type { IconName } from '../Icon';
 
-export type TextFieldSize = 'sm' | 'md' | 'lg';
+export type TextFieldSize = FieldSize;
 export type TextFieldType = 'text' | 'email' | 'tel' | 'url';
 
 type OptionalProps =
@@ -36,6 +36,10 @@ export type TextFieldProps = Omit<
     type?: TextFieldType;
     /** Se puede enfocar y copiar; no se puede cambiar. */
     readOnly?: boolean;
+    /** Icono decorativo al inicio. Si no se pasa, no se muestra. */
+    slotStart?: IconName;
+    /** Icono decorativo al fin. Si no se pasa, no se muestra. */
+    slotEnd?: IconName;
   };
 
 /**
@@ -52,19 +56,20 @@ export function TextField({
   size = 'md',
   type = 'text',
   readOnly = false,
+  slotStart,
+  slotEnd,
   className,
   ...rest
 }: TextFieldProps) {
-  const classes = [styles.input, size !== 'md' && styles[size], className]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <Field
       label={label}
       description={description}
       error={error}
       disabled={disabled}
+      size={size}
+      slotStart={slotStart}
+      slotEnd={slotEnd}
       {...(optional
         ? { optional: true as const, optionalLabel: optionalLabel as string }
         : { optional: false as const })}
@@ -73,7 +78,7 @@ export function TextField({
         {...rest}
         type={type}
         readOnly={readOnly || undefined}
-        className={classes}
+        className={className}
       />
     </Field>
   );

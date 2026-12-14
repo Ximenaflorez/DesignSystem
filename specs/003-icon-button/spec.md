@@ -276,8 +276,9 @@ Ejemplos para las historias:
    `--color-focus-ring-danger`.
 6. **Tamaño del objetivo**: mínimo 32 por 32 en `sm`, por encima de 24 por 24.
 7. **Auditoría y prueba manual**: la auditoría cubre nombre, rol y contraste.
-   La prueba manual comprueba `Tab`, `Enter`, `Space`, el foco en carga y que
-   el lector de pantalla anuncia el nombre.
+   Queda pendiente hasta una corrida real; no se documenta cero violaciones
+   sin esa corrida. La prueba manual comprueba `Tab`, `Enter`, `Space`, el
+   foco en carga y que el lector de pantalla anuncia el nombre.
 
 ## Conformidad con las guías
 
@@ -304,8 +305,8 @@ Ejemplos para las historias:
 - **SC-003**: Una activación produce exactamente una ejecución con clic,
   `Enter` y `Space`; cero en deshabilitado y en carga.
 - **SC-004**: El tamaño del botón no cambia al pasar a carga.
-- **SC-005**: El 100% de las historias pasa la auditoría de accesibilidad sin
-  violaciones.
+- **SC-005**: La auditoría de Storybook queda pendiente hasta una corrida
+  real; entonces, cero violaciones.
 
 ## Assumptions
 
