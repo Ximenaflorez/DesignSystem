@@ -3,6 +3,14 @@
 El paquete sigue SemVer. Mientras la versión sea `0.y.z`, un breaking change
 sube el minor y se anota aquí.
 
+## 0.9.4 - 2026-12-14
+
+### Cambiado
+
+- Storybook muestra **Ximena Alvarez** en el encabezado del menú lateral.
+- `README.md` describe el sistema hasta la fecha: flujo Spec Kit, componentes
+  construidos, guías, Pages y accesibilidad.
+
 ## 0.9.3 - 2026-12-14
 
 ### Cambiado
