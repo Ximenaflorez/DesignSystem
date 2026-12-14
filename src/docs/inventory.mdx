@@ -66,7 +66,7 @@ componente por terminado, y si una falla el componente no se cierra.
   <tbody>
     <tr><td>Historias de cada variante y estado de la spec</td><td>Revisión contra la tabla de estados de la spec (Principio IX)</td></tr>
     <tr><td>Pruebas de las historias</td><td>Cada historia con interacción comprueba el resultado: clics, teclado, nombres, medidas y contraste</td></tr>
-    <tr><td>Auditoría de accesibilidad en cero</td><td>axe corre en cada historia en modo error; una violación hace fallar la prueba</td></tr>
+    <tr><td>Auditoría de accesibilidad</td><td>axe está en modo error en Storybook; una violación hace fallar la prueba. La corrida real debe existir y quedar en cero. Sin esa corrida, la spec deja la auditoría pendiente y no documenta «cero violaciones»</td></tr>
     <tr><td>Contraste medido</td><td>Las historias de temas miden texto, iconos, bordes y foco en Light y Dark, B2B y B2C</td></tr>
     <tr><td>Tipos y lint</td><td><code>tsc</code> en modo estricto y ESLint sin errores; los usos inválidos de la API (por ejemplo, un IconButton sin nombre) no compilan</td></tr>
     <tr><td>Build de la librería</td><td><code>npm run build</code> genera el paquete y sus tipos con el componente exportado</td></tr>

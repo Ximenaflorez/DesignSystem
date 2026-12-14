@@ -3,6 +3,14 @@
 El paquete sigue SemVer. Mientras la versión sea `0.y.z`, un breaking change
 sube el minor y se anota aquí.
 
+## 0.9.3 - 2026-12-14
+
+### Cambiado
+
+- Inventario: la comprobación de accesibilidad ya no afirma «en cero» sin
+  corrida. Exige la corrida real de axe y, si falta, deja la auditoría
+  pendiente en la spec.
+
 ## 0.9.2 - 2026-12-14
 
 ### Cambiado
